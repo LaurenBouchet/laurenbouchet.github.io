@@ -182,7 +182,7 @@ const supportPrinciples = [
               <td>
                 <strong>Consultation de suivi - Réservé aux patientes déjà suivies</strong>
               </td>
-              <td>45 min · 40 €</td>
+              <td>60 min · 40 €</td>
             </tr>
             <tr>
               <td>
