@@ -11,8 +11,7 @@ run = "bun run build"
 
 [tasks.pre-commit]
 description = "Run checks required before committing"
-run = [
-  "mise current",
-  { task = "check" },
-  { task = "build" }
-]
+run = """
+mise task check
+mise task build
+"""
