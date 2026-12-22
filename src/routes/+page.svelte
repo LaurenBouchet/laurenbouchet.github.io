@@ -82,7 +82,7 @@
         name="watermark"
         widths={[900]}
         width={900}
-        height={800}
+        height={948}
         sizes="40vw"
         alt=""
       />
@@ -98,12 +98,12 @@
         </p>
         <div class="hero-visual hero-visual-mobile">
           <Image
-            name="tenderness"
+            name="portrait"
             widths={[640, 1000]}
             width={640}
             height={960}
             sizes="calc(100vw - 40px)"
-            alt="Un bébé blotti sur l’épaule de sa maman pendant une consultation"
+            alt="Lauren Bouchet, souriante, assise dans son cabinet"
           />
         </div>
         <p class="intro">
@@ -118,13 +118,13 @@
       </div>
       <div class="hero-visual hero-visual-desktop">
         <Image
-          name="tenderness"
+          name="portrait"
           widths={[640, 1000]}
           width={640}
           height={960}
           sizes="(min-width: 1280px) 520px, 42vw"
           eager={true}
-          alt="Un bébé blotti sur l’épaule de sa maman pendant une consultation"
+          alt="Lauren Bouchet, souriante, assise dans son cabinet"
         />
       </div>
       <div class="hero-services">
