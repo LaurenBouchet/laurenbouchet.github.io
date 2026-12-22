@@ -724,7 +724,9 @@ main {
 .format-map .maplibregl-ctrl-attrib-button {
   background-image: none;
   color: #000;
-  font: bold 16px/24px Georgia, serif;
+  font:
+    bold 16px/24px Georgia,
+    serif;
   text-align: center;
 }
 .format-map .maplibregl-ctrl-attrib-button::before {
@@ -821,7 +823,10 @@ html {
 .booking-button {
   border-radius: 999px;
   padding-inline: 24px;
-  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 /* Hover is for mouse users only: on mobile it would stick after a tap. */
 @media (hover: hover) {

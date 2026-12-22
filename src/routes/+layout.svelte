@@ -1,9 +1,9 @@
 <script lang="ts">
-import { page } from "$app/state"
-import ScrollBar from "#lib/components/ScrollBar.svelte"
-import "../app.css"
+  import { page } from "$app/state"
+  import ScrollBar from "#lib/components/ScrollBar.svelte"
+  import "../app.css"
 
-let { children } = $props()
+  let { children } = $props()
 </script>
 
 {#key page.url.pathname}

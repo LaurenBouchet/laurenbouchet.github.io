@@ -1,25 +1,27 @@
 <script lang="ts">
-let {
-  name,
-  widths,
-  width,
-  height,
-  alt,
-  sizes = "100vw",
-  eager = false,
-  class: className = "",
-}: {
-  name: string
-  widths: number[]
-  width: number
-  height: number
-  alt: string
-  sizes?: string
-  eager?: boolean
-  class?: string
-} = $props()
+  let {
+    name,
+    widths,
+    width,
+    height,
+    alt,
+    sizes = "100vw",
+    eager = false,
+    class: className = "",
+  }: {
+    name: string
+    widths: number[]
+    width: number
+    height: number
+    alt: string
+    sizes?: string
+    eager?: boolean
+    class?: string
+  } = $props()
 
-const srcset = $derived(widths.map((w) => `/images/${name}-${w}.avif ${w}w`).join(", "))
+  const srcset = $derived(
+    widths.map((w) => `/images/${name}-${w}.avif ${w}w`).join(", "),
+  )
 </script>
 
 <img
