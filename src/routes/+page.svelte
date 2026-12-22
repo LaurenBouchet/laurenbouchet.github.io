@@ -179,15 +179,6 @@
 
     <section class="section format" aria-labelledby="format-title">
       <h2 id="format-title">Où se retrouver</h2>
-      <Image
-        class="office-photo"
-        name="office"
-        widths={[800, 1400]}
-        width={1400}
-        height={933}
-        sizes="(min-width: 1280px) 1120px, 90vw"
-        alt="Lauren en consultation avec une maman dans son cabinet à Dijon"
-      />
       <div class="format-items">
         <article>
           <a
@@ -308,6 +299,15 @@
           </svg>
         </article>
       </div>
+      <Image
+        class="office-photo"
+        name="office"
+        widths={[800, 1400]}
+        width={1400}
+        height={933}
+        sizes="(min-width: 1280px) 1120px, 90vw"
+        alt="Lauren en consultation avec une maman dans son cabinet à Dijon"
+      />
     </section>
 
     <section

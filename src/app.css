@@ -466,12 +466,12 @@ header {
 }
 
 .office-photo {
-  margin-top: 40px;
+  margin-top: 48px;
   object-position: 50% 60%;
 }
 
 .format-items {
-  margin-top: 48px;
+  margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px clamp(32px, 6vw, 80px);
