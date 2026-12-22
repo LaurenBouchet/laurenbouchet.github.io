@@ -383,6 +383,8 @@ header {
   border-top: 2px solid var(--pricing-paper);
 }
 .approach-grid h3 {
+  display: flex;
+  gap: 0.25em;
   margin-bottom: 12px;
 }
 .approach-number {
