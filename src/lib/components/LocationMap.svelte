@@ -42,6 +42,86 @@
     }
   }
 
+  function createMap(maplibre: typeof import("maplibre-gl")) {
+    maplibre.setWorkerUrl(workerUrl)
+    const newMap = new maplibre.Map({
+      container,
+      style: "https://tiles.openfreemap.org/styles/liberty",
+      center,
+      zoom: showRadius ? 9 : 14,
+      interactive: false,
+      attributionControl: false,
+    })
+    map = newMap
+    newMap.addControl(
+      new maplibre.AttributionControl({ compact: true }),
+      "bottom-right",
+    )
+    newMap.addControl(
+      new maplibre.NavigationControl({ showCompass: false }),
+      "top-right",
+    )
+    if (!showRadius) {
+      new maplibre.Marker({ color: "#7e3914" }).setLngLat(center).addTo(newMap)
+    }
+
+    newMap.on("load", () => {
+      collapseAttribution()
+      mapReady = true
+      applyTheme(newMap)
+      if (showRadius) {
+        addServiceArea(newMap)
+        recenter(0)
+      }
+    })
+  }
+
+  function collapseAttribution() {
+    const attribution = container.querySelector(".maplibregl-ctrl-attrib")
+    attribution?.removeAttribute("open")
+    attribution?.classList.remove("maplibregl-compact-show")
+  }
+
+  function applyTheme(map: MapLibreMap) {
+    const fills = {
+      park: "#e5e5d2",
+      landuse_residential: "#f2e8dc",
+      landcover_wood: "#dedfc9",
+      landcover_grass: "#e8e8d8",
+      water: "#d5e2df",
+      building: "#e3d1c1",
+    }
+    for (const [id, color] of Object.entries(fills)) {
+      if (map.getLayer(id)) map.setPaintProperty(id, "fill-color", color)
+    }
+    if (map.getLayer("background")) {
+      map.setPaintProperty("background", "background-color", "#f2eae0")
+    }
+  }
+
+  function addServiceArea(map: MapLibreMap) {
+    map.addSource("service-area", {
+      type: "geojson",
+      data: {
+        type: "Feature",
+        properties: {},
+        geometry: { type: "Polygon", coordinates: [coordinates] },
+      },
+    })
+    map.addLayer({
+      id: "service-area-fill",
+      type: "fill",
+      source: "service-area",
+      paint: { "fill-color": "#7e3914", "fill-opacity": 0.15 },
+    })
+    map.addLayer({
+      id: "service-area-outline",
+      type: "line",
+      source: "service-area",
+      paint: { "line-color": "#7e3914", "line-width": 2 },
+    })
+  }
+
   onMount(() => {
     let disposed = false
     const observer = new IntersectionObserver(
@@ -50,87 +130,11 @@
         observer.disconnect()
 
         try {
-          const [
-            {
-              AttributionControl,
-              Map,
-              Marker,
-              NavigationControl,
-              setWorkerUrl,
-            },
-          ] = await Promise.all([
+          const [maplibre] = await Promise.all([
             import("maplibre-gl"),
             import("maplibre-gl/dist/maplibre-gl.css"),
           ])
-          if (disposed) return
-          setWorkerUrl(workerUrl)
-          map = new Map({
-            container,
-            style: "https://tiles.openfreemap.org/styles/liberty",
-            center,
-            zoom: showRadius ? 9 : 14,
-            interactive: false,
-            attributionControl: false,
-          })
-          map.addControl(
-            new AttributionControl({ compact: true }),
-            "bottom-right",
-          )
-          map.addControl(
-            new NavigationControl({ showCompass: false }),
-            "top-right",
-          )
-          if (!showRadius) {
-            new Marker({ color: "#7e3914" }).setLngLat(center).addTo(map)
-          }
-
-          map.on("load", () => {
-            if (!map) return
-            const attribution = container.querySelector<HTMLDetailsElement>(
-              ".maplibregl-ctrl-attrib",
-            )
-            attribution?.removeAttribute("open")
-            attribution?.classList.remove("maplibregl-compact-show")
-            mapReady = true
-            const fills: Record<string, string> = {
-              park: "#e5e5d2",
-              landuse_residential: "#f2e8dc",
-              landcover_wood: "#dedfc9",
-              landcover_grass: "#e8e8d8",
-              water: "#d5e2df",
-              building: "#e3d1c1",
-            }
-            for (const [id, color] of Object.entries(fills)) {
-              if (map.getLayer(id))
-                map.setPaintProperty(id, "fill-color", color)
-            }
-            if (map.getLayer("background")) {
-              map.setPaintProperty("background", "background-color", "#f2eae0")
-            }
-            if (showRadius) {
-              map.addSource("service-area", {
-                type: "geojson",
-                data: {
-                  type: "Feature",
-                  properties: {},
-                  geometry: { type: "Polygon", coordinates: [coordinates] },
-                },
-              })
-              map.addLayer({
-                id: "service-area-fill",
-                type: "fill",
-                source: "service-area",
-                paint: { "fill-color": "#7e3914", "fill-opacity": 0.15 },
-              })
-              map.addLayer({
-                id: "service-area-outline",
-                type: "line",
-                source: "service-area",
-                paint: { "line-color": "#7e3914", "line-width": 2 },
-              })
-              recenter(0)
-            }
-          })
+          if (!disposed) createMap(maplibre)
         } catch {
           // Leave the placeholder visible if the map cannot initialize.
         }
