@@ -1,6 +1,6 @@
 <script lang="ts">
-// Barre de défilement superposée au contenu. Le défilement natif (molette,
-// clavier, tactile) reste intact : ce curseur ne fait que le refléter.
+// Scrollbar overlaid on the content. Native scrolling (wheel, keyboard, touch)
+// is untouched: this thumb only reflects it.
 import { onMount } from "svelte"
 
 const inset = 4
@@ -72,8 +72,8 @@ onMount(() => {
   z-index: 100;
   width: 6px;
   border-radius: 999px;
-  background: #d8b89d;
-  box-shadow: 0 0 0 1px rgba(255, 250, 243, 0.5);
+  background: var(--caramel);
+  box-shadow: 0 0 0 1px rgba(250, 245, 238, 0.5);
   opacity: 0.8;
   touch-action: none;
   transition: width 0.15s, background-color 0.15s, opacity 0.15s;

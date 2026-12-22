@@ -2,15 +2,16 @@
 import BookingButton from "#lib/components/BookingButton.svelte"
 import Header from "#lib/components/Header.svelte"
 import Head from "#lib/components/Head.svelte"
+import Image from "#lib/components/Image.svelte"
 import Faq from "#lib/components/Faq.svelte"
 import ConstructionBanner from "#lib/components/ConstructionBanner.svelte"
 import LocationMap from "#lib/components/LocationMap.svelte"
 import TestimonialRotator from "#lib/components/TestimonialRotator.svelte"
 
-const cabinetMapUrl =
+const officeMapUrl =
   "https://www.openstreetmap.org/?mlat=47.325949&mlon=5.046676#map=17/47.325949/5.046676"
 
-function openCabinetMap(event: MouseEvent) {
+function openOfficeMap(event: MouseEvent) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const isAndroid = /Android/i.test(navigator.userAgent)
   const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -24,6 +25,13 @@ function openCabinetMap(event: MouseEvent) {
     : `maps://?ll=47.325949,5.046676&q=${address}`
   window.location.href = appUrl
 }
+
+const techniquePhotos = [
+  { name: "technique-0155", alt: "Lauren montre une courbe de poids sur son ordinateur à une maman" },
+  { name: "technique-0312", alt: "Lauren explique la mise au sein à l’aide d’un sein en tricot" },
+  { name: "technique-0340", alt: "Lauren accompagne une maman dans l’utilisation du tire-lait" },
+  { name: "technique-0254", alt: "Lauren montre une prise du sein avec un sein en tricot" },
+]
 
 const supportPrinciples = [
   {
@@ -57,6 +65,8 @@ const supportPrinciples = [
 
   <main>
     <section class="hero" id="accompagnements" aria-labelledby="hero-title">
+      <Image class="hero-watermark" name="watermark" widths={[900]} width={900} height={800}
+        sizes="40vw" alt="" />
       <div class="hero-copy">
         <h1 id="hero-title">L’allaitement, une étape dans nos vies</h1>
         <p class="intro">
@@ -66,10 +76,10 @@ const supportPrinciples = [
           assez de poids ? Ici, vous pouvez poser votre fatigue, vos doutes et vos questions, sans
           jugement.
         </p>
-        <div class="hero-visual hero-visual-mobile" aria-hidden="true">
-          <div class="portrait-placeholder">
-            <span aria-hidden="true">✦</span>
-          </div>
+        <div class="hero-visual hero-visual-mobile">
+          <Image name="tenderness" widths={[640, 1000]} width={640} height={960}
+            sizes="calc(100vw - 40px)"
+            alt="Un bébé blotti sur l’épaule de sa maman pendant une consultation" />
         </div>
         <p class="intro">
           Je m’appelle Lauren, je suis infirmière puéricultrice diplômée d’État et je me forme
@@ -80,10 +90,10 @@ const supportPrinciples = [
           traverser seule.
         </p>
       </div>
-      <div class="hero-visual hero-visual-desktop" aria-hidden="true">
-        <div class="portrait-placeholder">
-          <span aria-hidden="true">✦</span>
-        </div>
+      <div class="hero-visual hero-visual-desktop">
+        <Image name="tenderness" widths={[640, 1000]} width={640} height={960}
+          sizes="(min-width: 1280px) 520px, 42vw" eager={true}
+          alt="Un bébé blotti sur l’épaule de sa maman pendant une consultation" />
       </div>
       <div class="hero-services">
         <h2 class="sr-only">Mes accompagnements</h2>
@@ -127,15 +137,24 @@ const supportPrinciples = [
           </article>
         {/each}
       </div>
+      <div class="technique-photos">
+        {#each techniquePhotos as photo (photo.name)}
+          <Image name={photo.name} widths={[600]} width={600} height={900}
+            sizes="(min-width: 1000px) 25vw, 50vw" alt={photo.alt} />
+        {/each}
+      </div>
     </section>
 
     <section class="section format" aria-labelledby="format-title">
       <h2 id="format-title">Où se retrouver</h2>
+      <Image class="office-photo" name="office" widths={[800, 1400]} width={1400} height={933}
+        sizes="(min-width: 1280px) 1120px, 90vw"
+        alt="Lauren en consultation avec une maman dans son cabinet à Dijon" />
       <div class="format-items">
         <article>
           <a class="location-link"
-            href={cabinetMapUrl} target="_blank" rel="noopener noreferrer"
-            onclick={openCabinetMap}>
+            href={officeMapUrl} target="_blank" rel="noopener noreferrer"
+            onclick={openOfficeMap}>
             <h3>À mon cabinet</h3>
             <p>3 boulevard Thiers, 21000 Dijon</p>
           </a>
@@ -149,7 +168,22 @@ const supportPrinciples = [
         <article>
           <h3>À distance</h3>
           <p>Via Whatsapp ou par téléphone</p>
-          <div class="format-image" aria-hidden="true"></div>
+          <svg class="format-image call-illustration" viewBox="0 0 400 300" role="img"
+            aria-label="Appel avec Lauren sur un téléphone">
+            <clipPath id="call-portrait"><circle cx="200" cy="121" r="40" /></clipPath>
+            <circle cx="200" cy="150" r="132" fill="var(--pricing-paper)" opacity="0.7" />
+            <rect x="137" y="26" width="126" height="248" rx="22" fill="currentColor" />
+            <rect x="145" y="34" width="110" height="232" rx="15" fill="var(--cream)" />
+            <rect x="183" y="41" width="34" height="7" rx="3.5" fill="currentColor" />
+            <image class="call-portrait" href="/images/logo-192.avif" x="160" y="81" width="80"
+              height="80" clip-path="url(#call-portrait)" />
+            <circle cx="200" cy="121" r="44" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <rect x="168" y="178" width="64" height="6" rx="3" fill="currentColor" />
+            <rect x="179" y="192" width="42" height="5" rx="2.5" fill="currentColor" opacity="0.5" />
+            <circle cx="200" cy="232" r="19" fill="var(--terracotta)" />
+            <path d="M193 223l4-1 3 6-3 3c1 3 3 5 6 6l3-3 6 3-1 4c-8 3-21-9-18-18Z"
+              fill="var(--cream)" />
+          </svg>
         </article>
       </div>
     </section>
@@ -200,6 +234,9 @@ const supportPrinciples = [
       <div class="review-content">
         <h2 id="reviews-title">Témoignages</h2>
         <TestimonialRotator />
+        <Image class="reviews-photo" name="reviews" widths={[800, 1400]} width={1400} height={933}
+          sizes="(min-width: 1280px) 1120px, 90vw"
+          alt="Lauren souriante, en échange avec une maman au coin de la cheminée du cabinet" />
       </div>
     </section>
 

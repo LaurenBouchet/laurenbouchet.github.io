@@ -70,7 +70,7 @@ onMount(() => {
       map.addControl(new AttributionControl({ compact: true }), "bottom-right")
       map.addControl(new NavigationControl({ showCompass: false }), "top-right")
       if (!showRadius) {
-        new Marker({ color: "#8b4637" }).setLngLat(center).addTo(map)
+        new Marker({ color: "#7e3914" }).setLngLat(center).addTo(map)
       }
 
       map.on("load", () => {
@@ -93,7 +93,7 @@ onMount(() => {
           if (map.getLayer(id)) map.setPaintProperty(id, "fill-color", color)
         }
         if (map.getLayer("background")) {
-          map.setPaintProperty("background", "background-color", "#f7f0e7")
+          map.setPaintProperty("background", "background-color", "#f2eae0")
         }
         if (showRadius) {
           map.addSource("service-area", {
@@ -108,13 +108,13 @@ onMount(() => {
             id: "service-area-fill",
             type: "fill",
             source: "service-area",
-            paint: { "fill-color": "#8b4637", "fill-opacity": 0.15 },
+            paint: { "fill-color": "#7e3914", "fill-opacity": 0.15 },
           })
           map.addLayer({
             id: "service-area-outline",
             type: "line",
             source: "service-area",
-            paint: { "line-color": "#8b4637", "line-width": 2 },
+            paint: { "line-color": "#7e3914", "line-width": 2 },
           })
           recenter(0)
         }
