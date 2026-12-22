@@ -4,7 +4,6 @@
   import Head from "#lib/components/Head.svelte"
   import Image from "#lib/components/Image.svelte"
   import Faq from "#lib/components/Faq.svelte"
-  import ConstructionBanner from "#lib/components/ConstructionBanner.svelte"
   import TestimonialRotator from "#lib/components/TestimonialRotator.svelte"
 
   const officeMapUrl =
@@ -72,7 +71,6 @@
 <Head />
 
 <div class="site-shell">
-  <ConstructionBanner />
   <Header />
 
   <main>
