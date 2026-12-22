@@ -85,6 +85,7 @@
       background-color 0.15s,
       opacity 0.15s;
   }
+
   .overlay-scrollbar-thumb:hover,
   .overlay-scrollbar-thumb.dragging {
     width: 10px;

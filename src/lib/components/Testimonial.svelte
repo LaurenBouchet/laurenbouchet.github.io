@@ -38,6 +38,7 @@
     border-radius: 16px;
     scroll-snap-align: start;
   }
+
   blockquote {
     display: flex;
     align-items: center;
@@ -51,6 +52,7 @@
     font-size: calc(1.16rem * var(--testimonial-text-scale));
     white-space: pre-line;
   }
+
   figcaption {
     margin-top: 24px;
     color: var(--terracotta);
@@ -58,10 +60,12 @@
     font-weight: 700;
     text-align: right;
   }
+
   @media (max-width: 800px) {
     .testimonial-card {
       border-radius: 12px;
     }
+
     blockquote {
       font-size: calc(1rem * var(--testimonial-text-scale));
       line-height: 1.6;

@@ -50,9 +50,11 @@
     display: flex;
     flex-direction: column;
   }
+
   .error-header {
     flex-shrink: 0;
   }
+
   .error-main {
     flex: 1;
     display: grid;
@@ -60,23 +62,28 @@
     padding: 80px var(--gutter);
     background: var(--cream);
   }
+
   .error-content {
     max-width: 580px;
     text-align: center;
   }
+
   .error-content h1 {
     margin: 0 auto 28px;
   }
+
   .error-content h1.single-line {
     font-size: clamp(2rem, 6vw, 4.5rem);
     white-space: nowrap;
   }
+
   .error-description {
     max-width: 470px;
     margin: 0 auto 32px;
     color: var(--muted);
     font-size: 1.12rem;
   }
+
   @media (max-width: 800px) {
     .error-main {
       padding: 64px 20px;
