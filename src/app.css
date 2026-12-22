@@ -374,10 +374,6 @@ header {
   background: var(--sand);
 }
 
-.hero-visual-mobile {
-  display: none;
-}
-
 .hero-visual img {
   width: 100%;
 }
@@ -672,6 +668,7 @@ td:last-child {
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
+    gap: 28px;
     padding-bottom: 24px;
   }
 
@@ -684,13 +681,25 @@ td:last-child {
     max-width: none;
   }
 
-  .hero-watermark,
-  .hero-visual-desktop {
+  .hero-watermark {
     display: none;
   }
 
-  .hero-visual-mobile {
-    display: block;
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy .intro {
+    margin: 0;
+  }
+
+  .hero-copy .intro:last-child,
+  .hero-services {
+    order: 1;
+  }
+
+  .hero-services {
+    margin-top: 12px;
   }
 
   .hero-visual,

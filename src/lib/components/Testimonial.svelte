@@ -18,7 +18,6 @@
 
 <figure
   class="testimonial-card"
-  role="group"
   aria-roledescription="témoignage"
   aria-label={`${position} sur ${total}`}
   style:--testimonial-text-scale={textScale}

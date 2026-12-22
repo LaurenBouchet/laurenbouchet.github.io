@@ -1,6 +1,4 @@
-<aside class="construction-banner" role="status">
-  🚧 Site web en construction 🚧
-</aside>
+<aside class="construction-banner">🚧 Site web en construction 🚧</aside>
 
 <style>
   .construction-banner {

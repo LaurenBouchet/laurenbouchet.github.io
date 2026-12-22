@@ -96,16 +96,6 @@
           poids ? Ici, vous pouvez poser votre fatigue, vos doutes et vos
           questions, sans jugement.
         </p>
-        <div class="hero-visual hero-visual-mobile">
-          <Image
-            name="portrait"
-            widths={[640, 1000]}
-            width={640}
-            height={960}
-            sizes="calc(100vw - 40px)"
-            alt="Lauren Bouchet, souriante, assise dans son cabinet"
-          />
-        </div>
         <p class="intro">
           Je m’appelle Lauren, je suis infirmière puéricultrice diplômée d’État
           et je me forme actuellement à la certification IBCLC. Je travaille en
@@ -116,13 +106,13 @@
           et que personne ne devrait le traverser seule.
         </p>
       </div>
-      <div class="hero-visual hero-visual-desktop">
+      <div class="hero-visual">
         <Image
           name="portrait"
           widths={[640, 1000]}
           width={640}
           height={960}
-          sizes="(min-width: 1280px) 520px, 42vw"
+          sizes="(min-width: 1280px) 520px, (min-width: 801px) 42vw, calc(100vw - 40px)"
           eager={true}
           alt="Lauren Bouchet, souriante, assise dans son cabinet"
         />
@@ -179,7 +169,7 @@
         {#each techniquePhotos as photo (photo.name)}
           <Image
             name={photo.name}
-            widths={[600]}
+            widths={[400, 600]}
             width={600}
             height={900}
             sizes="(min-width: 1000px) 25vw, 50vw"
