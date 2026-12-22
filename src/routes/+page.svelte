@@ -5,7 +5,6 @@
   import Image from "#lib/components/Image.svelte"
   import Faq from "#lib/components/Faq.svelte"
   import ConstructionBanner from "#lib/components/ConstructionBanner.svelte"
-  import LocationMap from "#lib/components/LocationMap.svelte"
   import TestimonialRotator from "#lib/components/TestimonialRotator.svelte"
 
   const officeMapUrl =
@@ -212,13 +211,29 @@
           >
             <h3>À mon cabinet</h3>
             <p>3 boulevard Thiers, 21000 Dijon</p>
+            <Image
+              class="format-image"
+              name="map-office"
+              widths={[900]}
+              width={900}
+              height={675}
+              sizes="(min-width: 1000px) 320px, (min-width: 800px) 45vw, 90vw"
+              alt="Carte du cabinet, boulevard Thiers à Dijon"
+            />
           </a>
-          <LocationMap />
         </article>
         <article>
           <h3>À votre domicile</h3>
           <p>À Dijon et dans un rayon de 20 km.</p>
-          <LocationMap showRadius={true} />
+          <Image
+            class="format-image"
+            name="map-area"
+            widths={[900]}
+            width={900}
+            height={675}
+            sizes="(min-width: 1000px) 320px, (min-width: 800px) 45vw, 90vw"
+            alt="Carte de la zone d’intervention, 20 km autour de Dijon"
+          />
         </article>
         <article>
           <h3>À distance</h3>

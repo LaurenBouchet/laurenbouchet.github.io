@@ -17,8 +17,7 @@
     text-decoration: inherit;
   }
   img,
-  svg,
-  canvas {
+  svg {
     display: block;
   }
   img {
@@ -446,47 +445,6 @@ header {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: linear-gradient(145deg, var(--sand), var(--pricing-paper));
-}
-.format-map {
-  position: relative;
-}
-.format-map .format-map-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.format-map .maplibregl-ctrl-top-right {
-  top: 50%;
-  transform: translateY(-50%);
-}
-.map-recenter {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 1;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  color: #000;
-  cursor: pointer;
-}
-.format-map:not(.map-ready) .maplibregl-ctrl-attrib {
-  visibility: hidden;
-}
-.format-map .maplibregl-ctrl-attrib-button {
-  background-image: none;
-  color: #000;
-  font:
-    bold 16px/24px Georgia,
-    serif;
-  text-align: center;
-}
-.format-map .maplibregl-ctrl-attrib-button::before {
-  content: "i";
 }
 .call-illustration {
   background: var(--paper);
