@@ -5,7 +5,7 @@ Lauren Bouchet's lactation consulting website.
 ## Licenses
 
 The site's **source code** (components, styles, configuration, and scripts) is
-released under the [MIT license](LICENSE.md).
+released under the [MIT license](SOFTWARE-LICENSE.md).
 
 **Site content** (editorial text, testimonials, photographs, illustrations, the
 favicon, and other visual identity assets) is excluded from the MIT license. It

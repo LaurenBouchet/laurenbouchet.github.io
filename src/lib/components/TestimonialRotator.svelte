@@ -102,7 +102,7 @@
       />
     {/each}
   </div>
-  <p class="rotator-announcement" aria-live="polite" aria-atomic="true">
+  <p class="sr-only" aria-live="polite" aria-atomic="true">
     {announcement}
   </p>
   {#if pageCount > 1}
@@ -167,17 +167,6 @@
 </div>
 
 <style>
-  .rotator-announcement {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
   .testimonials-rotator {
     margin-top: 48px;
   }
